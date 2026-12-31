@@ -1,4 +1,4 @@
-# WebRobot
+# R2D2OS
 
 **웹브라우저에서 바로 실제 로봇을 움직입니다. Linux, Python, LeRobot이 탭 안에서 돌아가고, 설치는 필요 없습니다.**
 
@@ -6,7 +6,9 @@
 
 > 이 문서는 [영문 README](README.md)의 한국어판입니다. 두 문서의 내용이 다르면 영문판이 기준입니다.
 
-WebRobot은 브라우저 탭 안에서 도는 리눅스로 LeRobot SO-101 로봇팔을 제어합니다. PC에는 아무것도 설치하지 않습니다.
+(이전 이름은 WebRobot입니다. 저장된 학습 기록과 보정값, 등록해 둔 MCP는 그대로 쓸 수 있습니다.)
+
+R2D2OS는 브라우저 탭 안에서 도는 리눅스로 LeRobot SO-101 로봇팔을 제어합니다. PC에는 아무것도 설치하지 않습니다.
 
 리눅스는 [unkernel](https://github.com/pithings/unkernel)이 띄웁니다. unkernel은 리눅스 커널을 WebAssembly로 컴파일해 브라우저에서 Debian을 실행합니다. 로봇팔의 USB 시리얼 포트는 크롬의 Web Serial API로 열고, 그 리눅스 안에서 `/dev/ttyACM0`로 보이게 합니다. 그래서 수정하지 않은 리눅스 프로그램(pyserial, LeRobot이 쓰는 Feetech SDK)이 서보를 그대로 움직입니다.
 
@@ -15,13 +17,23 @@ SO-101 ─USB─▶ Chrome(Web Serial) ─▶ 브리지(JS) ─▶ vsock ─▶ 
                                                   └ unkernel: Debian 13, WebAssembly 위의 Linux 7.3 ┘
 ```
 
-> **상태: 시제품.** 아래 결과는 모두 Feetech 통신을 바이트 단위까지 흉내 내는 **SO-101 시뮬레이터**로 확인했습니다. Node와 헤드리스 Chromium(실제 페이지) 양쪽에서 돌렸습니다. **실제 로봇팔로는 아직 돌려 보지 않았고**, Web Serial은 사람이 장치를 골라야 합니다. [아직 확인하지 않은 것](#아직-확인하지-않은-것)을 먼저 읽어 주세요.
+> **상태: 시제품.** 이 페이지로 실제 SO-101 로봇팔을 움직였습니다([영상](#실제-로봇팔에서)). 아래의 **측정값**은 Feetech 통신을 바이트 단위까지 흉내 내는 **SO-101 시뮬레이터**에서 얻은 것이며, Node와 헤드리스 Chromium(실제 페이지) 양쪽에서 돌렸습니다. 실제 로봇팔의 정확도와 시간은 아직 재지 않았습니다. [아직 확인하지 않은 것](#아직-확인하지-않은-것)을 먼저 읽어 주세요.
 
-**바로 써 보기: <https://ailab-kr.github.io/webrobot/>** (크롬·엣지). 3D 팔이 마우스를 따라오는 소개 페이지이고, 앱은 [`app.html`](https://ailab-kr.github.io/webrobot/app.html)입니다. 로봇팔이 없으면 시뮬레이터를 고르세요. 초·중·고 학생용으로는 미션·큰 버튼·쉬운 오류 설명이 있는 [`kids.html`](https://ailab-kr.github.io/webrobot/kids.html)(로봇 탐험 교실)과 [`learn.html`](https://ailab-kr.github.io/webrobot/learn.html)(탐험 가이드)이 있습니다. 두 앱은 같은 엔진([`web/runtime.mjs`](web/runtime.mjs))을 씁니다.
+**바로 써 보기: <https://ailab-kr.github.io/r2d2os/>** (크롬·엣지). 3D 팔이 마우스를 따라오는 소개 페이지이고, 앱은 [`app.html`](https://ailab-kr.github.io/r2d2os/app.html)입니다. 로봇팔이 없으면 시뮬레이터를 고르세요. 초·중·고 학생용으로는 미션·큰 버튼·쉬운 오류 설명이 있는 [`kids.html`](https://ailab-kr.github.io/r2d2os/kids.html)(로봇 탐험 교실)과 [`learn.html`](https://ailab-kr.github.io/r2d2os/learn.html)(탐험 가이드)이 있습니다. 두 앱은 같은 엔진([`web/runtime.mjs`](web/runtime.mjs))을 씁니다.
+
+## 실제 로봇팔에서
+
+<p align="center">
+  <a href="docs/media/so101-real-arm.mp4"><img src="docs/media/so101-real-arm.gif" alt="책상 위에서 흰색 SO-101 로봇팔이 춤을 춥니다. 뒤의 노트북에는 로봇팔의 3D 모델이 있는 R2D2OS 화면이 보입니다." width="380"></a>
+</p>
+
+이 춤은 AI 코딩 도우미(Claude)가 작성한 프로그램입니다. 노트북 화면은 이전 이름인 WebRobot으로 표시된 R2D2OS입니다. 영상은 길이를 줄이고, 소리를 없애고, 배경을 어둡게 했습니다. 그 밖에는 바꾸지 않았습니다. [14초 영상 보기](docs/media/so101-real-arm.mp4)
+
+신경망을 학습시키지 않았습니다. AI가 사람이 읽을 수 있는 평범한 제어 코드를 쓰고, 사람이 실행하며 로봇팔을 지켜봤습니다. 이런 접근은 코드 정책(code as policy)이나 [휴리스틱 학습(heuristic learning)](https://github.com/LV-Robotics-Lab/awesome-heuristic-learning)이라는 이름으로 연구되고 있습니다. 휴리스틱 학습에서는 AI가 측정 결과를 보고 코드를 고치는 과정까지 다룹니다. 우리는 그 개선 효과를 아직 재지 않았습니다. 비슷한 프로그램을 읽고 고쳐 보려면 [레슨 9 로봇 쇼](guest/lessons/09_robot_show.py)를 여세요.
 
 ## 왜 만드나
 
-피지컬 AI 수업에서 가장 어려운 것은 로봇이 아니라 환경 구축입니다. 학생마다 리눅스를 설치하고, USB 시리얼을 잡고, Python과 로봇 소프트웨어를 깔아야 합니다. WebRobot을 쓰면 웹 페이지 하나만 열면 됩니다. 같은 리눅스 명령과 같은 LeRobot 코드가 탭 안에서 돌아갑니다.
+피지컬 AI 수업에서 가장 어려운 것은 로봇이 아니라 환경 구축입니다. 학생마다 리눅스를 설치하고, USB 시리얼을 잡고, Python과 로봇 소프트웨어를 깔아야 합니다. R2D2OS를 쓰면 웹 페이지 하나만 열면 됩니다. 같은 리눅스 명령과 같은 LeRobot 코드가 탭 안에서 돌아갑니다.
 
 로봇팔 전용도 아닙니다. 아두이노, ESP32, 드론 비행 컨트롤러 같은 USB 시리얼 장치도 페이지에서 고를 수 있습니다. 고른 통신 속도로 리눅스의 `/dev/ttyACM0`가 되어, Python과 리눅스 도구로 바로 다룰 수 있습니다.
 
@@ -77,7 +89,7 @@ GPU는 numpy와 같은 가장 가까운 자세를 찾습니다. GPU 스레드 �
 
 ## 실행
 
-온라인: 크롬이나 엣지에서 <https://ailab-kr.github.io/webrobot/>를 엽니다. 내 PC나 학교 자체 서버에서 띄우려면 Node 24 이상과 Linux, macOS 또는 WSL2가 필요합니다.
+온라인: 크롬이나 엣지에서 <https://ailab-kr.github.io/r2d2os/>를 엽니다. 내 PC나 학교 자체 서버에서 띄우려면 Node 24 이상과 Linux, macOS 또는 WSL2가 필요합니다.
 
 ```sh
 npm install
@@ -104,17 +116,17 @@ npm start                      # http://localhost:8090/
 
 ### Claude Code가 페이지를 다루게 하기 (MCP)
 
-`tools/webrobot-mcp.mjs`는 MCP 서버입니다. Claude Code 같은 MCP 클라이언트가 브라우저에 열린 WebRobot 페이지를 직접 다루게 합니다. 다룰 수 있는 것은 리눅스 시작, 레슨과 내 파일 실행, 터미널 명령, 관절 읽기, 3D 화면 캡처, 파일 쓰기입니다.
+`tools/r2d2os-mcp.mjs`는 MCP 서버입니다. Claude Code 같은 MCP 클라이언트가 브라우저에 열린 R2D2OS 페이지를 직접 다루게 합니다. 다룰 수 있는 것은 리눅스 시작, 레슨과 내 파일 실행, 터미널 명령, 관절 읽기, 3D 화면 캡처, 파일 쓰기입니다.
 
 ```
-Claude Code ──stdio(MCP)──▶ tools/webrobot-mcp.mjs ──WebSocket ws://127.0.0.1:8765──▶ app.html#mcp=PORT:TOKEN
+Claude Code ──stdio(MCP)──▶ tools/r2d2os-mcp.mjs ──WebSocket ws://127.0.0.1:8765──▶ app.html#mcp=PORT:TOKEN
 ```
 
 1. 한 번만 등록합니다(저장소를 받은 위치로 경로를 바꾸세요). 의존성은 없고 Node 18 이상이면 됩니다.
    ```sh
-   claude mcp add -s user webrobot -- node /경로/webrobot/tools/webrobot-mcp.mjs
+   claude mcp add -s user r2d2os -- node /경로/r2d2os/tools/r2d2os-mcp.mjs
    ```
-2. Claude Code에 "WebRobot 링크 줘"라고 하면 `link` 도구가 페이지 주소(`…/app.html#mcp=8765:토큰`)를 알려 줍니다. 그 주소를 **같은 PC의 크롬**에서 엽니다.
+2. Claude Code에 "R2D2OS 링크 줘"라고 하면 `link` 도구가 페이지 주소(`…/app.html#mcp=8765:토큰`)를 알려 줍니다. 그 주소를 **같은 PC의 크롬**에서 엽니다.
 3. 페이지 오른쪽 아래에 "🤖 Claude Code 연결됨" 배지가 뜨면 연결된 것입니다. **끊기** 버튼으로 언제든 끊을 수 있습니다.
 
 | 도구 | 하는 일 |
@@ -164,7 +176,7 @@ GitHub Pages는 `.github/workflows/pages.yml`이 배포합니다. 이미지는 g
 
 ## 아직 확인하지 않은 것
 
-- **실제 SO-101.** 실제 팔에서는 Web Serial이 USB 어댑터 지연을 더하고, 팔의 캘리브레이션과 관절 한계도 중요해집니다. 프로그램이 이에 대해 하는 일은 아래와 같고, 시뮬레이터로만 확인했습니다(`npm run test:safety`).
+- **실제 SO-101에서의 측정.** 이 페이지로 로봇팔을 움직였지만 정확도, 지연, 장시간 안정성은 재지 않았습니다. 실제 팔에서는 Web Serial이 USB 어댑터 지연을 더하고, 팔의 캘리브레이션과 관절 한계도 중요해집니다. 프로그램이 이에 대해 하는 일은 아래와 같고, 시뮬레이터로만 확인했습니다(`npm run test:safety`).
   - 2번 버튼(`so101_check.py`)은 실제 팔을 움직이지 않습니다. 서보를 찾고 위치를 읽기만 하며 토크를 건드리지 않습니다.
   - 3번 버튼(`wave.py`)은 먼저 확인을 받고, 고정된 위치가 아니라 **팔이 지금 있는 자세**를 중심으로 관절마다 최대 ±150스텝(약 13°)만 움직입니다. 움직임 폭은 각 서보의 위치 한계를 넘지 않게 줄이고, 처음 1초 동안 0에서 점점 키우며, 서보에 가속도 제한을 겁니다. 끝나면 처음 자세로 돌아간 뒤 토크를 풉니다. 여섯 관절을 먼저 읽지 못하면 아무것도 쓰지 않습니다.
   - 확인하지 못한 것: 시뮬레이터는 가속도 레지스터를 무시하므로 가속도 제한 자체는 시험되지 않았습니다. 서보 한계 안의 목표라도 팔이 책상이나 자기 몸에 닿을 수 있습니다.

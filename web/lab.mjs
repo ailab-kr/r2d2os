@@ -1,4 +1,4 @@
-// The physics lab (lab.html): the WebRobot engine (runtime.mjs) with a PhysicsSerialPort, so the guest's
+// The physics lab (lab.html): the R2D2OS engine (runtime.mjs) with a PhysicsSerialPort, so the guest's
 // /dev/ttyACM0 leads to an SO-101 simulated by Genesis World (sim/genesis/server.py). The view draws the robot from
 // its URDF meshes at the poses physics computes; the table compares what the program commanded with what the joints
 // did. The lessons and the student's files run unchanged.

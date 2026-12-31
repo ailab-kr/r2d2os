@@ -1,7 +1,7 @@
 """Read the SO-101 with LeRobot's own motor bus (lerobot.motors.SerialMotorsBus), read-only.
 
 This is the same class LeRobot's SO-101 follower uses, with the same motor table. It talks to /dev/ttyACM0,
-which in WebRobot is the arm on the browser's Web Serial port (or the simulator).
+which in R2D2OS is the arm on the browser's Web Serial port (or the simulator).
 
     python3 lerobot_bus.py [port] [reads]
 

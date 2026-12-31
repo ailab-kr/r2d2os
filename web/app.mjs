@@ -293,7 +293,7 @@ function renderLessonCard() {
     `<p>${esc(l.goal)}</p>` +
     `<div class="tags">${l.tags.map((t) => `<span>${esc(t)}</span>`).join("")}${l.moves ? '<span class="moves">팔이 움직임</span>' : "<span>읽기만 함</span>"}</div>` +
     `<p class="try">💡 도전: ${esc(l.try)}</p>` +
-    (unavailable ? `<p style="color:var(--bad)">이 레슨은 WebRobot 이미지(LeRobot 포함)에서만 실행됩니다.</p>` : "") +
+    (unavailable ? `<p style="color:var(--bad)">이 레슨은 R2D2OS 이미지(LeRobot 포함)에서만 실행됩니다.</p>` : "") +
     `<div class="nav">${k > 0 ? `<button data-go="${k - 1}">← ${k}. ${esc(LESSONS[k - 1].short)}</button>` : ""}` +
     `${k < LESSONS.length - 1 ? `<button data-go="${k + 1}">${k + 2}. ${esc(LESSONS[k + 1].short)} →</button>` : ""}</div>`;
   for (const b of card.querySelectorAll("[data-go]")) b.onclick = () => openFile(`lessons/${LESSONS[Number(b.dataset.go)].file}`);
@@ -403,7 +403,7 @@ async function runFile(path, { approved = false } = {}) {
   if (!(await boot())) return null;
   if (rt.source === "device") return refuse("기타 장치 모드에서는 레슨 대신 터미널에서 직접 실행하세요. 예: cd ~/ws/my && python3 파일.py");
   const l = lessonOf(p), real = rt.source === "serial" || rt.source === "serial2";
-  if (l?.needs === "lerobot" && !rt.hasLeRobot) return refuse("이 레슨은 WebRobot 이미지(LeRobot 포함)에서만 실행됩니다.");
+  if (l?.needs === "lerobot" && !rt.hasLeRobot) return refuse("이 레슨은 R2D2OS 이미지(LeRobot 포함)에서만 실행됩니다.");
   if (real && !approved && (l ? l.moves : true) && !confirm(`실제 로봇팔이 움직일 수 있습니다 (${p.split("/")[1]}). ` +
     (rt.cal ? "각 관절은 보정한 범위 안에서만" : "각 관절은 시작 자세에서 최대 ±25°까지만") +
     " 움직이고, 끝나면 처음 자세로 돌아가 힘을 풉니다.\n\n팔 주변을 비웠나요?")) return null;
@@ -603,7 +603,7 @@ try {
 const asked = LESSONS[Number(params.get("lesson")) - 1];
 openFile(asked ? `lessons/${asked.file}` : ws.active ?? ws.openTabs[0]);
 
-// #mcp=PORT:TOKEN: an MCP client (Claude Code with tools/webrobot-mcp.mjs) may drive this page
+// #mcp=PORT:TOKEN: an MCP client (Claude Code with tools/r2d2os-mcp.mjs) may drive this page
 if (/mcp=/.test(location.hash) || sessionStorage.getItem("webrobot.mcp")) {
   const { startMcpLink } = await import("./mcp-link.mjs");
   Object.assign(mcpApp, { rt, ws, term, getView: () => view, showBanner, openFile, runFile, boot: (src) => boot(src) });

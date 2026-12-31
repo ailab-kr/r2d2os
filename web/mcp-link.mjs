@@ -1,4 +1,4 @@
-// The page's end of the WebRobot MCP link (tools/webrobot-mcp.mjs): an MCP client such as Claude Code drives this
+// The page's end of the R2D2OS MCP link (tools/r2d2os-mcp.mjs): an MCP client such as Claude Code drives this
 // page through a WebSocket to 127.0.0.1. Off unless the address carries "#mcp=PORT:TOKEN" (the MCP server's `link`
 // tool gives it). While on, a badge shows it (with a button to cut it), and before a program runs on a real arm the
 // person at the page is asked (allow / deny, or allow everything until the link ends).

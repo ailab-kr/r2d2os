@@ -1,4 +1,4 @@
-"""jobkit.py: run WebRobot JOB programs (the vocational course's teach-pendant programs) on the arm.
+"""jobkit.py: run R2D2OS JOB programs (the vocational course's teach-pendant programs) on the arm.
 
 The robot station turns a team's JOB into Python that uses this (see web/job.mjs, toPython):
 

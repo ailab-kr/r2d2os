@@ -1,4 +1,4 @@
-# Publish the page to GitHub Pages: https://ailab-kr.github.io/webrobot/
+# Publish the page to GitHub Pages: https://ailab-kr.github.io/r2d2os/
 # The site is the page, the guest programs, unkernel's browser SDK (from npm) and the prebuilt image. The image is
 # not in git: it is built with `npm run build:image` and uploaded to the release named in IMAGE_TAG.
 name: pages

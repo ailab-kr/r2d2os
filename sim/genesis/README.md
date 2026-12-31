@@ -1,7 +1,7 @@
-# Physics lab: WebRobot on Genesis World
+# Physics lab: R2D2OS on Genesis World
 
 [`server.py`](server.py) runs an SO-101 in [Genesis World](https://github.com/Genesis-Embodied-AI/genesis-world), a
-physics simulator. The page [`lab.html`](https://ailab-kr.github.io/webrobot/lab.html) connects to it.
+physics simulator. The page [`lab.html`](https://ailab-kr.github.io/r2d2os/lab.html) connects to it.
 
 **How it works.** The browser still answers the Feetech bus byte for byte, as the simulator does
 ([`web/physics-port.mjs`](../../web/physics-port.mjs)). Only the servo motion comes from Genesis: 50 times a second the
@@ -24,7 +24,7 @@ sh sim/genesis/run.sh                   # ws://localhost:8765 (the meshes on the
 ```
 
 Then open `lab.html` (on the dev server `http://localhost:8090/lab.html`, or the
-[published page](https://ailab-kr.github.io/webrobot/lab.html)) and press **⚡ 연결하고 시작**.
+[published page](https://ailab-kr.github.io/r2d2os/lab.html)) and press **⚡ 연결하고 시작**.
 
 On an NVIDIA GPU (Linux or WSL2), install the CUDA build once and start both servers (this lab and the
 [arena](arena/README.md)) in the background:
@@ -54,7 +54,7 @@ cloudflared tunnel --url http://localhost:8765     # prints https://<name>.trycl
 ```
 
 Then use `wss://<name>.trycloudflare.com` in the page, or open
-`https://ailab-kr.github.io/webrobot/lab.html?server=wss://<name>.trycloudflare.com`. Anyone with that address can
+`https://ailab-kr.github.io/r2d2os/lab.html?server=wss://<name>.trycloudflare.com`. Anyone with that address can
 drive the simulated arm while the tunnel runs; close it when the class ends. A reverse proxy with a certificate (Caddy,
 nginx) does the same for a permanent server.
 
@@ -62,10 +62,10 @@ nginx) does the same for a permanent server.
 
 - **Robot.** The SO-101 follower from [TheRobotStudio/SO-ARM100](https://github.com/TheRobotStudio/SO-ARM100)
   (`Simulation/SO101/so101_new_calib.urdf`, Apache-2.0). The base is fixed with its pan axis at the origin, as in
-  WebRobot's robot frame.
+  R2D2OS's robot frame.
 - **Servos.** PD position control with a torque limit near an STS3215 at 12 V. With torque off, the gearbox is modelled
   as weak holding, so the arm sags a little under gravity and can be moved by hand (the sliders).
-- **Angles.** WebRobot's convention (0° = step 2048; lift 0 = upper arm up; elbow 0 = forearm at right angles) differs
+- **Angles.** R2D2OS's convention (0° = step 2048; lift 0 = upper arm up; elbow 0 = forearm at right angles) differs
   from the URDF's "new calibration" (0 = middle of each range). `CALIB` in `server.py` maps one to the other. The
   offsets were measured by posing the model in Genesis.
 - **Cube.** A 2.5 cm, light, high-friction cube on lesson 6's spot (14.1, 14.1) cm. `↺ 물리 초기화` puts the arm and

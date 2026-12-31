@@ -1,7 +1,7 @@
 # Genesis arena: drones, a self-driving car, robots that learn
 
 [`server.py`](server.py) offers a menu of experiences built on [Genesis World](https://github.com/Genesis-Embodied-AI/genesis-world);
-the page [`arena.html`](https://ailab-kr.github.io/webrobot/arena.html) connects to it, starts one, and draws what
+the page [`arena.html`](https://ailab-kr.github.io/r2d2os/arena.html) connects to it, starts one, and draws what
 it sends: the 3D scene, controls, charts and camera pictures. One experience runs at a time, in its own process,
 and every connected page watches the same run (a class demo).
 

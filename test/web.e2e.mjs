@@ -184,7 +184,7 @@ try {
   expect(/01_hello_servo\.py/.test(await term()) && (await page.inputValue("#line")) === "ls lessons | head -3", "terminal runs in ~/ws and keeps a history");
 
   // lesson 8: LeRobot (prebuilt image only)
-  if (/WebRobot 이미지/.test(await term())) {
+  if (/R2D2OS 이미지/.test(await term())) {
     await open(`lessons/${L(8)}`); await page.click("#runFile"); await idle();
     const lr = (await term()).match(/LEROBOT_OK sync_read (\d+)\/(\d+).*/);
     log(`08_lerobot.py: ${lr?.[0]}`);
@@ -193,7 +193,7 @@ try {
 
   // lesson 10: the GPU. Chromium's WebGPU (SwiftShader here) is a Vulkan device in the guest. Two timed rounds of
   // touching balls: the numpy brain, then the GPU brain, which finds the same poses and touches more balls
-  if (/WebRobot 이미지/.test(await term())) {
+  if (/R2D2OS 이미지/.test(await term())) {
     await open(`lessons/${L(10)}`); await page.click("#runFile");
     await page.waitForFunction(() => /GPU 뇌/.test(document.querySelector("#viewBanner")?.textContent || ""), null, { timeout: 120000 }).catch(() => {});
     await page.waitForTimeout(4000);

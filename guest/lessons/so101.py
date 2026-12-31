@@ -1,4 +1,4 @@
-"""so101.py: a small, readable helper for the WebRobot lessons.
+"""so101.py: a small, readable helper for the R2D2OS lessons.
 
 It talks to the SO-101's six Feetech STS3215 servos with the Feetech SDK (the layer LeRobot also uses), in
 degrees instead of raw servo steps:
@@ -394,7 +394,7 @@ class Leader(Arm):
 
 
 def view(command):
-    """Tell the WebRobot page's 3D view something: "clear" (the trail), "reset" (the cube),
+    """Tell the R2D2OS page's 3D view something: "clear" (the trail), "reset" (the cube),
     "trail rainbow", "trail fade" or "trail off". Elsewhere it is only a printed line."""
     print(f"@@view {command}", flush=True)
 

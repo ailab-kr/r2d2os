@@ -1,4 +1,4 @@
-# WebRobot
+# R2D2OS
 
 **Control real robots from a web browser. Linux, Python and LeRobot run in the tab, with no installation.**
 
@@ -7,9 +7,9 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Status: prototype](https://img.shields.io/badge/status-prototype-orange.svg)
 
-(Not a web crawler: "robot" here is a physical robot arm.)
+(Formerly WebRobot. Saved progress, calibration files and existing MCP registrations keep working.)
 
-WebRobot drives a LeRobot SO-101 arm from Linux running inside a browser tab, with nothing installed on the PC.
+R2D2OS drives a LeRobot SO-101 arm from Linux running inside a browser tab, with nothing installed on the PC.
 
 The page boots Debian on [unkernel](https://github.com/pithings/unkernel), which is Linux compiled to WebAssembly.
 The arm's USB serial port, opened with Chrome's Web Serial API, appears in that Linux as `/dev/ttyACM0`. Unmodified
@@ -20,16 +20,32 @@ SO-101 ─USB─▶ Chrome (Web Serial) ─▶ bridge (JS) ─▶ vsock ─▶ s
                                                      └ unkernel: Debian 13, Linux 7.3 in WebAssembly ┘
 ```
 
-> **Status: prototype.** Everything below was checked against a **simulated** SO-101 (a byte-exact Feetech bus
-> model): in Node, and in headless Chromium with the real page. It has **not been run with a physical arm** yet,
-> and Web Serial needs a person to pick the device. See [Not verified yet](#not-verified-yet).
+> **Status: prototype.** A physical SO-101 has been driven from the page ([clip](#on-a-real-arm)). The **measurements**
+> below come from a **simulated** SO-101 (a byte-exact Feetech bus model), in Node and in headless Chromium with the
+> real page. Accuracy and timing on real hardware have not been measured. See [Not verified yet](#not-verified-yet).
 
-**Try it: <https://ailab-kr.github.io/webrobot/>** in Chrome or Edge: the landing page, where the 3D arm follows the
-pointer. The app itself is [`app.html`](https://ailab-kr.github.io/webrobot/app.html); pick the simulator if no arm
+**Try it: <https://ailab-kr.github.io/r2d2os/>** in Chrome or Edge: the landing page, where the 3D arm follows the
+pointer. The app itself is [`app.html`](https://ailab-kr.github.io/r2d2os/app.html); pick the simulator if no arm
 is plugged in. For K-12 students there is a student edition with its own interface,
-[`kids.html`](https://ailab-kr.github.io/webrobot/kids.html) (missions, big buttons, errors explained in plain
-words), and a hands-on guide, [`learn.html`](https://ailab-kr.github.io/webrobot/learn.html). Both pages share
+[`kids.html`](https://ailab-kr.github.io/r2d2os/kids.html) (missions, big buttons, errors explained in plain
+words), and a hands-on guide, [`learn.html`](https://ailab-kr.github.io/r2d2os/learn.html). Both pages share
 the engine in [`web/runtime.mjs`](web/runtime.mjs).
+
+## On a real arm
+
+<p align="center">
+  <a href="docs/media/so101-real-arm.mp4"><img src="docs/media/so101-real-arm.gif" alt="A white SO-101 robot arm dances on a desk. The laptop behind it shows the R2D2OS page with a 3D model of the arm." width="380"></a>
+</p>
+
+The dance is a program written by an AI coding assistant (Claude). The laptop shows the R2D2OS page under its earlier
+name, WebRobot. The clip was shortened, its sound was removed and the background was dimmed. Nothing else was changed.
+[Watch the 14-second version](docs/media/so101-real-arm.mp4).
+
+No neural network was trained for this. The assistant wrote ordinary, readable control code, and a person ran it and
+watched the arm. Researchers study this approach under names such as *code as policy* and
+[*heuristic learning*](https://github.com/LV-Robotics-Lab/awesome-heuristic-learning), in which the assistant also
+improves the code from measured results. We have not measured such improvement here yet. To read and change a similar
+program, open [lesson 9, the robot show](guest/lessons/09_robot_show.py).
 
 ## Why
 
@@ -108,7 +124,7 @@ Raw round trip through the bridge: a ping takes 1.5 ms at the median and 3.2 ms 
 
 ## Run it
 
-Online: open <https://ailab-kr.github.io/webrobot/> in Chrome or Edge. Locally, or on a school's own server, you
+Online: open <https://ailab-kr.github.io/r2d2os/> in Chrome or Edge. Locally, or on a school's own server, you
 need Node ≥ 24 and Linux, macOS or WSL2:
 
 ```sh
@@ -145,16 +161,16 @@ Page options: `?net` gives the guest the network (for `pip install`), `?wisp=wss
 
 ### Letting Claude Code drive the page (MCP)
 
-`tools/webrobot-mcp.mjs` is an MCP server. An MCP client such as Claude Code uses it to drive the WebRobot page open
+`tools/r2d2os-mcp.mjs` is an MCP server. An MCP client such as Claude Code uses it to drive the R2D2OS page open
 in the browser: boot, run lessons and files, run commands, read the joints, take a picture of the 3D view and write
 files.
 
 ```
-Claude Code ──stdio (MCP)──▶ tools/webrobot-mcp.mjs ──WebSocket ws://127.0.0.1:8765──▶ app.html#mcp=PORT:TOKEN
+Claude Code ──stdio (MCP)──▶ tools/r2d2os-mcp.mjs ──WebSocket ws://127.0.0.1:8765──▶ app.html#mcp=PORT:TOKEN
 ```
 
 1. Register it once. It needs no dependencies, only Node 18 or later:
-   `claude mcp add -s user webrobot -- node /path/to/webrobot/tools/webrobot-mcp.mjs`
+   `claude mcp add -s user r2d2os -- node /path/to/r2d2os/tools/r2d2os-mcp.mjs`
 2. The `link` tool gives the page address (`…/app.html#mcp=8765:TOKEN`). Open it in Chrome on the same computer.
 3. A badge at the bottom right shows the link. Its **끊기** (disconnect) button cuts it.
 
@@ -215,7 +231,8 @@ GitHub release named in that workflow, and the workflow checks its SHA-256.
 
 ## Not verified yet
 
-- **A physical SO-101.** On a real arm, Web Serial adds the USB adapter's latency, and the arm's calibration and
+- **Measurements on a physical SO-101.** The arm has moved from the page, but its accuracy, delay and long-term
+  reliability were not measured. On a real arm, Web Serial adds the USB adapter's latency, and the arm's calibration and
   joint limits matter. What the programs do about that, checked on the simulator only (`npm run test:safety`):
   - Button 2 (`so101_check.py`) does not move a real arm: it pings and reads, and does not touch torque.
   - Button 3 (`wave.py`) asks first, then moves each joint at most ±150 steps (about 13°) around the pose the arm
