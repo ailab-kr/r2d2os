@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="https://ailab-kr.github.io/r2d2os/"><img src="docs/media/hero.en.png" alt="R2D2OS: zero installs, real robots. Run Linux, Python and LeRobot in one browser tab and move an SO-101 robot arm over USB." width="100%"></a>
+</p>
+
 # R2D2OS
 
 **Control real robots from a web browser. Linux, Python and LeRobot run in the tab, with no installation.**
