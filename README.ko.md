@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="https://ailab-kr.github.io/r2d2os/"><img src="docs/media/hero.ko.png" alt="R2D2OS: 설치는 0개, 로봇은 진짜. 브라우저 탭 하나에서 Linux, Python, LeRobot을 실행하고 USB로 SO-101 로봇팔을 움직입니다." width="100%"></a>
+</p>
+
 # R2D2OS
 
 **웹브라우저에서 바로 실제 로봇을 움직입니다. Linux, Python, LeRobot이 탭 안에서 돌아가고, 설치는 필요 없습니다.**
