@@ -211,7 +211,7 @@ const pyPose = (q) => "{" + JOINTS.slice(0, 5).map((n, i) => `"${n}": ${q[i].toF
 export function toPython(program) {
   const p = sanitize(program);
   const lines = [
-    `# ${p.team}${p.title ? " · " + p.title : ""}: WebRobot JOB 프로그램을 파이썬으로 옮긴 코드`,
+    `# ${p.team}${p.title ? " · " + p.title : ""}: R2D2OS JOB 프로그램을 파이썬으로 옮긴 코드`,
     "# 이 코드가 로봇 스테이션에서 진짜 로봇 팔을 움직입니다. (jobkit.py: so101.py 위의 작은 도우미)",
     "from jobkit import JobArm, step",
     "",

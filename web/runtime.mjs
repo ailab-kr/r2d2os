@@ -377,7 +377,7 @@ export function createRuntime(hooks = {}) {
       else rt.port = await openRobot(src, baud, granted);   // Web Serial asks for the device here, on the click (no await before it)
       H.connected();
       P.begin(); begun = true; P.start("robot");
-      H.say(`WebRobot ${VERSION} · 장치: ${{ serial: "SO-101 (Web Serial)", serial2: "SO-101 팔로워 (Web Serial)", device: `USB 시리얼 장치 ${baud} bps`, sim: "시뮬레이터 SO-101", physics: "물리 시뮬레이션 SO-101 (Genesis)" }[src] ?? src} (USB ${JSON.stringify(rt.port.getInfo?.() ?? {})})`);
+      H.say(`R2D2OS ${VERSION} · 장치: ${{ serial: "SO-101 (Web Serial)", serial2: "SO-101 팔로워 (Web Serial)", device: `USB 시리얼 장치 ${baud} bps`, sim: "시뮬레이터 SO-101", physics: "물리 시뮬레이션 SO-101 (Genesis)" }[src] ?? src} (USB ${JSON.stringify(rt.port.getInfo?.() ?? {})})`);
 
       H.state("Linux 부팅 중", "warn"); P.start("boot");
       const fetchAll = async (dir, names) => Object.fromEntries(await Promise.all(names.map(async (f) =>
@@ -386,7 +386,7 @@ export function createRuntime(hooks = {}) {
       const prebuilt = !params.has("debian") && (await fetch(IMAGE, { method: "HEAD" }).then((r) => r.ok, () => false));
       const useNet = !prebuilt || params.has("net");   // ?net: the guest gets the network (pip, apt) via a Wisp proxy
       P.prebuilt(prebuilt);
-      P.activity(prebuilt ? "WebRobot 이미지(Debian + Python + LeRobot)를 읽고 커널을 시작합니다" : "Debian 이미지를 읽고 커널을 시작합니다");
+      P.activity(prebuilt ? "R2D2OS 이미지(Debian + Python + LeRobot)를 읽고 커널을 시작합니다" : "Debian 이미지를 읽고 커널을 시작합니다");
       const t0 = performance.now();
       const kernel = await createKernel({
         distro: prebuilt ? IMAGE : FALLBACK,
@@ -397,7 +397,7 @@ export function createRuntime(hooks = {}) {
         // the browser's WebGPU as a Vulkan device in the guest (lesson 10); nothing loads until a Vulkan program starts
         ...(navigator.gpu ? { vk: true } : {}),
       });
-      H.say(`${prebuilt ? "WebRobot 이미지(Debian 13 + Python + LeRobot)" : "Debian"} 부팅 ${Math.round(performance.now() - t0)} ms` +
+      H.say(`${prebuilt ? "R2D2OS 이미지(Debian 13 + Python + LeRobot)" : "Debian"} 부팅 ${Math.round(performance.now() - t0)} ms` +
         (useNet ? " · 네트워크 켜짐" : " · 네트워크 없음(필요 없음)") +
         (navigator.gpu ? " · WebGPU 있음 (리눅스에서 Vulkan GPU로 보임)" : " · 이 브라우저는 WebGPU 없음"));
       rt.vm = kernel;

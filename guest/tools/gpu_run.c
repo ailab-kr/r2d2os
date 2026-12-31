@@ -1,5 +1,5 @@
 // gpu_run: run one Vulkan compute shader on the first GPU, with storage buffers from files.
-// In WebRobot the GPU is the browser's WebGPU, which unkernel offers the guest as a Vulkan device ("kwvk").
+// In R2D2OS the GPU is the browser's WebGPU, which unkernel offers the guest as a Vulkan device ("kwvk").
 // guest/lessons/gpu.py drives it; the image builds it (tools/build-image.mjs): cc -O2 gpu_run.c -lvulkan -o gpu_run
 //
 //   gpu_run SHADER.spv GX GY GZ [ARG...]

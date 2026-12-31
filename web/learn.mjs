@@ -119,7 +119,7 @@ const WORDS = [
   ["🗂️", "데이터셋", "기록한 시범을 모아 둔 표. AI의 교과서"],
   ["🧠", "모방 학습", "사람의 시범을 보고 따라 배우는 AI"],
   ["⚡", "GPU", "계산 일꾼이 수천 개인 칩. 같은 계산을 동시에"],
-  ["🐧", "리눅스", "로봇과 서버에서 많이 쓰는 운영체제. WebRobot은 탭 안에서 돌려요"],
+  ["🐧", "리눅스", "로봇과 서버에서 많이 쓰는 운영체제. R2D2OS는 탭 안에서 돌려요"],
 ];
 $("flips").innerHTML = WORDS.map(([e, w, d]) => `<button class="flip" aria-label="${w}: ${d}"><div class="in"><div class="f"><div><i>${e}</i>${w}</div></div><div class="b">${d}</div></div></button>`).join("");
 document.querySelectorAll(".flip").forEach((f) => (f.onclick = () => f.classList.toggle("on")));

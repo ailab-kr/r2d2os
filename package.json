@@ -1,8 +1,8 @@
 {
-  "name": "@ailab-kr/webrobot",
+  "name": "@ailab-kr/r2d2os",
   "version": "0.1.0",
   "private": true,
-  "repository": "github:ailab-kr/webrobot",
+  "repository": "github:ailab-kr/r2d2os",
   "description": "Control a LeRobot SO-101 arm from Linux running inside a browser tab (unkernel) over Web Serial",
   "license": "MIT",
   "type": "module",
@@ -18,7 +18,7 @@
     "test:image": "node test/image.e2e.mjs",
     "test:lessons": "node test/lessons.e2e.mjs",
     "test:mcp": "node test/mcp.e2e.mjs",
-    "mcp": "node tools/webrobot-mcp.mjs",
+    "mcp": "node tools/r2d2os-mcp.mjs",
     "build:image": "node tools/build-image.mjs"
   },
   "dependencies": {

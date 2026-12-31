@@ -1,4 +1,4 @@
-"""WebRobot <-> Genesis World: the SO-101's servos, driven by a physics simulation.
+"""R2D2OS <-> Genesis World: the SO-101's servos, driven by a physics simulation.
 
 The browser keeps the Feetech bus (web/physics-port.mjs answers the guest's packets byte for byte, as the simulator
 does); only the servo motion comes from here. Over a WebSocket the page sends what the guest wrote (goal positions,
@@ -15,7 +15,7 @@ which Quadrants does not offer on Vulkan.
 WebSocket ws://HOST:PORT/ (JSON):
   server -> {"type":"hello", backend, dt, joints, links: {name: [{mesh, xyz, rpy}]}, cube: {size}}
   server -> {"type":"state", t, rtf, pos: [6 steps], links: {name: [x,y,z,qw,qx,qy,qz]}, cube: [x,y,z,qw,qx,qy,qz]}
-            positions in cm in the robot frame WebRobot uses (origin on the base's pan axis, x forward, z up)
+            positions in cm in the robot frame R2D2OS uses (origin on the base's pan axis, x forward, z up)
   client -> {"type":"cmd", goal: [6 steps], torque: [6 0/1]}      what the guest wrote to the servos
   client -> {"type":"reset"}                                     the arm home, the cube back on its spot
 HTTP  http://HOST:PORT/meshes/<file>.stl (same port)           the URDF's meshes, for the page to draw
@@ -38,19 +38,19 @@ from websockets.datastructures import Headers
 from websockets.http11 import Response
 
 JOINTS = ["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper"]
-# WebRobot's angles (guest/lessons/so101.py: 0 degrees = step 2048) -> this URDF's ("new calibration": the middle of
+# R2D2OS's angles (guest/lessons/so101.py: 0 degrees = step 2048) -> this URDF's ("new calibration": the middle of
 # each joint's range). Measured by posing the model in Genesis: urdf = sign * ours + offset (degrees).
 CALIB = {
-    "shoulder_pan": (-1, 0.0),       # positive pan turns left (+y) in WebRobot, right in the URDF
-    "shoulder_lift": (1, -13.96),    # WebRobot 0 = upper arm straight up; the URDF's 0 leans 14 degrees forward
-    "elbow_flex": (1, 16.2),         # WebRobot 0 = forearm at right angles to the upper arm
-    "wrist_flex": (1, -5.0),         # WebRobot 0 = gripper in line with the forearm
+    "shoulder_pan": (-1, 0.0),       # positive pan turns left (+y) in R2D2OS, right in the URDF
+    "shoulder_lift": (1, -13.96),    # R2D2OS 0 = upper arm straight up; the URDF's 0 leans 14 degrees forward
+    "elbow_flex": (1, 16.2),         # R2D2OS 0 = forearm at right angles to the upper arm
+    "wrist_flex": (1, -5.0),         # R2D2OS 0 = gripper in line with the forearm
     "wrist_roll": (1, 0.0),
     "gripper": (1, 0.0),             # 0 = closed
 }
-PAN_AXIS = np.array([0.0388353, 0.0, 0.0])      # m, in the URDF base frame: WebRobot's robot origin
+PAN_AXIS = np.array([0.0388353, 0.0, 0.0])      # m, in the URDF base frame: R2D2OS's robot origin
 CUBE_SIZE = 0.025                                # m
-CUBE_AT = (0.141, 0.141)                         # m, WebRobot robot frame: lesson 6's CUBE (14.1, 14.1) cm
+CUBE_AT = (0.141, 0.141)                         # m, R2D2OS robot frame: lesson 6's CUBE (14.1, 14.1) cm
 
 def steps_to_rad(name, steps):
     s, off = CALIB[name]
@@ -165,7 +165,7 @@ async def main():
         if name in meshes:
             return Response(200, "OK", Headers([("Content-Type", "model/stl"), ("Cache-Control", "max-age=86400"), *cors]), meshes[name])
         if request.path in ("/", "/health"):
-            return Response(200, "OK", Headers([("Content-Type", "text/plain"), *cors]), b"WebRobot Genesis server: open lab.html and connect with the ws(s):// address of this server\n")
+            return Response(200, "OK", Headers([("Content-Type", "text/plain"), *cors]), b"R2D2OS Genesis server: open lab.html and connect with the ws(s):// address of this server\n")
         return Response(404, "Not Found", Headers(cors), b"not found\n")
 
     clients = set()

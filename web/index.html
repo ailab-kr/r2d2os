@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WebRobot · 브라우저에서 바로 움직이는 피지컬 AI</title>
+<title>R2D2OS · 브라우저에서 바로 움직이는 피지컬 AI</title>
 <meta name="description" content="브라우저 탭 속 리눅스에서 파이썬으로 SO-101 로봇팔을 코딩하세요. 로봇이 없으면 3D 시뮬레이터로.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="WebRobot">
+<meta property="og:site_name" content="R2D2OS">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:url" content="https://ailab-kr.github.io/webrobot/app.html">
-<meta property="og:title" content="WebRobot 앱 · 브라우저에서 바로 움직이는 로봇팔">
+<meta property="og:url" content="https://ailab-kr.github.io/r2d2os/app.html">
+<meta property="og:title" content="R2D2OS 앱 · 브라우저에서 바로 움직이는 로봇팔">
 <meta property="og:description" content="설치 없이 탭 속 리눅스에서 파이썬으로 SO-101 로봇팔을 코딩하세요. 로봇이 없으면 3D 시뮬레이터로.">
-<meta property="og:image" content="https://ailab-kr.github.io/webrobot/og/landing.png">
+<meta property="og:image" content="https://ailab-kr.github.io/r2d2os/og/landing.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://ailab-kr.github.io/webrobot/og/landing.png">
+<meta name="twitter:image" content="https://ailab-kr.github.io/r2d2os/og/landing.png">
 <script type="importmap">
 { "imports": {
   "three": "./three/build/three.module.js",
@@ -254,7 +254,7 @@
 <body>
 <div id="phoneNote" role="note">📱 이 화면은 PC용 전체 앱이에요. 휴대폰에서는 <a href="kids.html">🤖 학생용 교실</a>이나 <a href="learn.html">🎒 학생 가이드</a>가 편해요.<button onclick="this.parentElement.remove()" aria-label="닫기">✕</button></div>
 <header>
-  <h1><a href="./" title="WebRobot 소개" style="color:inherit;text-decoration:none;font-size:inherit">Web<span>Robot</span></a></h1>
+  <h1><a href="./" title="R2D2OS 소개" style="color:inherit;text-decoration:none;font-size:inherit">R2D2<span>OS</span></a></h1>
   <select id="source" title="로봇 연결 방식" aria-label="로봇 연결 방식">
     <option value="sim">시뮬레이터 (로봇 없음)</option>
     <option value="serial">실제 SO-101 · 팔 하나 (USB)</option>
@@ -277,7 +277,7 @@
       <a href="kids.html">🤖 학생용 교실</a>
       <a href="lab.html">⚡ 물리 실험실 (Genesis)</a>
       <a href="pro.html">🏭 로봇 공정 실무 과정</a>
-      <a href="https://github.com/ailab-kr/webrobot" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://github.com/ailab-kr/r2d2os" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </details>
 </header>
@@ -420,8 +420,8 @@
   </ol>
   <h3 style="margin-top:14px">AI로 코딩하기</h3>
   <ol style="font-size:13px;color:#c9d1d9;padding-left:20px;margin:6px 0">
-    <li><b>Claude Code</b>에 WebRobot MCP를 한 번 등록합니다: <code>claude mcp add -s user webrobot -- node …/webrobot/tools/webrobot-mcp.mjs</code></li>
-    <li>Claude에게 "WebRobot 링크 줘"라고 하고, 받은 주소(<code>#mcp=…</code>가 붙은 이 페이지)를 같은 PC의 크롬에서 엽니다.</li>
+    <li><b>Claude Code</b>에 R2D2OS MCP를 한 번 등록합니다: <code>claude mcp add -s user r2d2os -- node …/r2d2os/tools/r2d2os-mcp.mjs</code></li>
+    <li>Claude에게 "R2D2OS 링크 줘"라고 하고, 받은 주소(<code>#mcp=…</code>가 붙은 이 페이지)를 같은 PC의 크롬에서 엽니다.</li>
     <li>오른쪽 아래에 <b>🤖 Claude Code 연결됨</b>이 뜨면, Claude가 파일을 쓰고 실행하고 결과를 읽습니다. 실제 팔에서는 실행마다 이 페이지에서 허용을 묻습니다.</li>
   </ol>
   <p style="font-size:13px;color:#c9d1d9">코드는 이 브라우저에 자동 저장됩니다. 실행하면 리눅스의 <code>~/ws</code> 폴더로 복사되어 돌아갑니다. 오류가 나면 코드가 열리고 그 줄이 표시됩니다.</p>

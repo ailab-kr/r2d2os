@@ -1,5 +1,5 @@
 // The MCP link end to end: an MCP client (this test, speaking JSON-RPC over stdio as Claude Code does) starts
-// tools/webrobot-mcp.mjs, a headless Chromium opens app.html with the address its `link` tool gives, and the tools
+// tools/r2d2os-mcp.mjs, a headless Chromium opens app.html with the address its `link` tool gives, and the tools
 // drive the page: boot the simulator, write and run a file, read the joints, take a picture of the 3D view, read
 // the terminal, refuse a page with the wrong token.
 import { spawn } from "node:child_process";
@@ -9,7 +9,7 @@ const WEB = 8093, MCP = 8794, TOKEN = "0123456789abcdef0123456789abcdef";
 const log = (m) => console.log(`[${new Date().toISOString().slice(11, 19)}] ${m}`);
 const server = spawn(process.execPath, ["server.mjs"], { env: { ...process.env, PORT: WEB }, stdio: ["ignore", "pipe", "inherit"] });
 await new Promise((r) => server.stdout.once("data", r));
-const mcp = spawn(process.execPath, ["tools/webrobot-mcp.mjs"], {
+const mcp = spawn(process.execPath, ["tools/r2d2os-mcp.mjs"], {
   env: { ...process.env, WEBROBOT_MCP_PORT: MCP, WEBROBOT_MCP_TOKEN: TOKEN, WEBROBOT_MCP_URL: `http://localhost:${WEB}/app.html` },
   stdio: ["pipe", "pipe", "inherit"] });
 
@@ -40,7 +40,7 @@ try {
   const init = (await rpc("initialize", { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "test", version: "0" } })).result;
   mcp.stdin.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) + "\n");
   const names = (await rpc("tools/list", {})).result.tools.map((t) => t.name);
-  expect(init.serverInfo.name === "webrobot" && names.includes("run_file") && names.includes("screenshot"), `initialize + tools/list (${names.length} tools)`);
+  expect(init.serverInfo.name === "r2d2os" && names.includes("run_file") && names.includes("screenshot"), `initialize + tools/list (${names.length} tools)`);
 
   const before = await tool("status");
   expect(before.error && /연결돼 있지 않습니다/.test(before.text), "without a page: a tool says to open the address");

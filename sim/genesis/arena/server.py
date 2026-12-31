@@ -163,7 +163,7 @@ async def main():
         if name in meshes:
             return Response(200, "OK", Headers([("Content-Type", "model/stl"), ("Cache-Control", "max-age=86400"), *cors]), meshes[name])
         if request.path in ("/", "/health"):
-            return Response(200, "OK", Headers([("Content-Type", "text/plain"), *cors]), b"WebRobot Genesis arena: open arena.html and connect with the ws(s):// address of this server\n")
+            return Response(200, "OK", Headers([("Content-Type", "text/plain"), *cors]), b"R2D2OS Genesis arena: open arena.html and connect with the ws(s):// address of this server\n")
         return Response(404, "Not Found", Headers(cors), b"not found\n")
 
     async def session(ws):
